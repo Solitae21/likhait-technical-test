@@ -28,6 +28,9 @@
 # Ignore master key for decrypting credentials and more.
 /backend/config/master.key
 
+# Ignore installed gems (bundle installs into vendor/bundle in the container).
+/backend/vendor/bundle
+
 # Node modules
 /frontend/node_modules
 /frontend/dist

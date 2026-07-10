@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import HistoryPage from "./pages/HistoryPage";
 import { COLORS } from "./constants/colors";
+import { CategoriesProvider } from "./contexts/CategoriesContext";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("history");
@@ -32,7 +33,11 @@ function App() {
         onToggleCollapse={handleToggleSidebar}
       />
       <main style={mainStyle}>
-        {currentPage === "history" && <HistoryPage />}
+        {currentPage === "history" && (
+          <CategoriesProvider>
+            <HistoryPage />
+          </CategoriesProvider>
+        )}
       </main>
     </div>
   );
