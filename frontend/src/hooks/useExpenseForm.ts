@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 import { ExpenseFormData } from "../types";
-import { formatDate } from "../utils/expenseUtils";
+import { formatDate, isFutureDate } from "../utils/expenseUtils";
 
 interface UseExpenseFormProps {
   initialData?: Partial<ExpenseFormData>;
@@ -21,6 +21,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
   const [errors, setErrors] = useState<Partial<ExpenseFormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const handleChange = (field: keyof ExpenseFormData, value: string) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -47,6 +48,9 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
     if (!formData.date) {
       newErrors.date = "Date is required";
+    } else if (isFutureDate(formData.date)) {
+      newErrors.date =
+        "Date cannot be in the future. Please choose today or an earlier date.";
     }
 
     setErrors(newErrors);
@@ -55,6 +59,8 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    setSubmitError(null);
 
     if (!validateForm()) {
       return;
@@ -73,6 +79,11 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       setErrors({});
     } catch (error) {
       console.error("Form submission error:", error);
+      setSubmitError(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
@@ -92,6 +103,7 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
     formData,
     errors,
     isSubmitting,
+    submitError,
     handleChange,
     handleSubmit,
     resetForm,

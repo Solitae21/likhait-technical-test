@@ -29,6 +29,13 @@ export function formatDate(date: Date): string {
 }
 
 /**
+ * Return true if the given YYYY-MM-DD date string is later than today (local time).
+ */
+export function isFutureDate(date: string): boolean {
+  return date > formatDate(new Date());
+}
+
+/**
  * Get days in month
  */
 export function getDaysInMonth(year: number, month: number): number {

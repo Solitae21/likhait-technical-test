@@ -70,7 +70,8 @@ export async function createExpense(data: ExpenseFormData): Promise<Expense> {
   });
 
   if (!response.ok) {
-    throw new Error("Failed to create expense");
+    const body = await response.json().catch(() => null);
+    throw new Error(body?.errors?.join(", ") || "Failed to create expense");
   }
 
   return response.json();
@@ -92,7 +93,8 @@ export async function updateExpense(
   });
 
   if (!response.ok) {
-    throw new Error("Failed to update expense");
+    const body = await response.json().catch(() => null);
+    throw new Error(body?.errors?.join(", ") || "Failed to update expense");
   }
 
   return response.json();
